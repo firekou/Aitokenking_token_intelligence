@@ -1,0 +1,686 @@
+{
+  "period": "2026-08",
+  "period_label": "2026 年 8 月",
+  "window": {
+    "from": "2026-08-01",
+    "to": "2026-08-23"
+  },
+  "compiled_at": "2026-08-23",
+  "revised_at": "2026-08-23",
+  "version": "v1.4",
+  "status": "REVISED",
+  "axes": [
+    {
+      "id": "model",
+      "label": "新模型與推理控制",
+      "desc": "新發布的模型、參數規模、推理力度旋鈕"
+    },
+    {
+      "id": "agent",
+      "label": "Agent 與工具使用",
+      "desc": "自主執行、電腦操作、瀏覽器、程式碼代理"
+    },
+    {
+      "id": "multimodal",
+      "label": "多模態生成",
+      "desc": "影片、音樂、影像、語音生成"
+    },
+    {
+      "id": "devplatform",
+      "label": "開發者平台",
+      "desc": "API、SDK、Console、管理端點"
+    },
+    {
+      "id": "consumer-edu",
+      "label": "消費端與教育",
+      "desc": "終端使用者功能、學習與校園"
+    },
+    {
+      "id": "pricing",
+      "label": "定價與可取得性",
+      "desc": "價格、開源權重、限購、地區開放"
+    },
+    {
+      "id": "governance",
+      "label": "治理 · 安全 · 法遵",
+      "desc": "浮水印、未成年保護、資料處理、資安"
+    },
+    {
+      "id": "deprecation",
+      "label": "退役與生命週期",
+      "desc": "模型下架、日落期、服務終止 —— ★ 對閘道業者比新發布更急迫"
+    }
+  ],
+  "regions": [
+    {
+      "id": "us",
+      "label": "北美陣營",
+      "vendors": [
+        "openai",
+        "anthropic",
+        "google"
+      ]
+    },
+    {
+      "id": "cn",
+      "label": "中國陣營",
+      "vendors": [
+        "qwen",
+        "kimi",
+        "minimax",
+        "zhipu",
+        "bytedance",
+        "deepseek",
+        "kling",
+        "pixverse"
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "id": "openai",
+      "label": "OpenAI · ChatGPT",
+      "region": "us",
+      "color": "#10a37f"
+    },
+    {
+      "id": "anthropic",
+      "label": "Anthropic · Claude",
+      "region": "us",
+      "color": "#d97757"
+    },
+    {
+      "id": "google",
+      "label": "Google · Gemini",
+      "region": "us",
+      "color": "#4285f4"
+    },
+    {
+      "id": "qwen",
+      "label": "阿里巴巴 · Qwen／萬相／HappyHorse",
+      "region": "cn",
+      "color": "#7c5cff"
+    },
+    {
+      "id": "kimi",
+      "label": "月之暗面 · Kimi",
+      "region": "cn",
+      "color": "#00b3a4"
+    },
+    {
+      "id": "minimax",
+      "label": "MiniMax · 海螺",
+      "region": "cn",
+      "color": "#e8574b"
+    },
+    {
+      "id": "zhipu",
+      "label": "智譜 · Z.ai GLM",
+      "region": "cn",
+      "color": "#2f6fed"
+    },
+    {
+      "id": "bytedance",
+      "label": "字節跳動 · Seed",
+      "region": "cn",
+      "color": "#f04d63"
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "region": "cn",
+      "color": "#4a6cf7"
+    },
+    {
+      "id": "kling",
+      "label": "快手 · 可靈 Kling",
+      "region": "cn",
+      "color": "#ff7a45"
+    },
+    {
+      "id": "pixverse",
+      "label": "愛詩科技 · PixVerse",
+      "region": "cn",
+      "color": "#9b59d0"
+    }
+  ],
+  "compiled_by": "AI Token King · Token Intelligence 編輯部",
+  "evidence_note": "本表每一筆都標明證據強度：E1 為編輯部親自實測，E2 為廠商官方 release notes 或 API changelog 原始頁，E4 為第三方聚合器與媒體轉述。★ 本期 E1/E2/E3 佔 65.8%，其餘為 E4——**這個數字印在這裡，是因為一份不知道有多可信的功能表，比沒有功能表更危險**。廠商自宣基準屬 E6，不得作為選型唯一依據。來源互相矛盾時本表直接並列，不替讀者取捨。",
+  "features": [
+    {
+      "id": "OAI-01",
+      "date": "2026-08-14",
+      "vendor": "openai",
+      "product": "ChatGPT",
+      "axis": "consumer-edu",
+      "title": "互動測驗 · 專案記憶可改 · Think 下放免費層 · Linux 桌面版",
+      "observed": "使用者可請 ChatGPT 就某主題出題並直接在對話中作答。既有專案的記憶設定可在 default 與 project-only 之間切換，不需重建專案。Think 推理開放至 Free 與 Go 方案。Linux 桌面版進入公開預覽（Ubuntu／Debian／Fedora）。",
+      "evidence": "E4",
+      "sources": [
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-02",
+      "date": "2026-08-17",
+      "vendor": "openai",
+      "product": "ChatGPT Work · Codex",
+      "axis": "agent",
+      "title": "Apple Messages 支援 · Codex 雲端 GitLab 整合（beta）· 站台共同編輯",
+      "observed": "ChatGPT Work 與 Codex 支援 Apple Messages。Codex 雲端新增 GitLab 整合（beta）。站台共同編輯與可編輯 Site URL。Codex 討論串快照可分享。Computer History 擴及歐洲。企業管理員可匯出公開 plugin 目錄。",
+      "evidence": "E4",
+      "sources": [
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-03",
+      "date": "2026-08-18",
+      "vendor": "openai",
+      "product": "ChatGPT for Teens · Ads · Model Spec",
+      "axis": "governance",
+      "title": "青少年版上線 · 廣告擴及 31 個歐洲市場 · Model Spec 更新",
+      "observed": "ChatGPT for Teens 上線，內含 Study Mode（引導式提問與逐步支援）、Study Hours（排程啟用）、互動測驗與學習視覺化、家長控制、休息提醒。作業提醒導向協作解題而非直接給答案。同日 ChatGPT Ads 擴及 31 個歐洲市場。Model Spec 更新，釐清青少年互動原則與能力聲明。",
+      "evidence": "E4",
+      "sources": [
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-04",
+      "date": "2026-08-19",
+      "vendor": "openai",
+      "product": "OpenAI 平台",
+      "axis": "governance",
+      "title": "Private Safety Processing 預覽（零資料保留部署）",
+      "observed": "針對 Zero Data Retention 部署提供 Private Safety Processing 預覽，宣稱可在無人員接觸內容的前提下做跨互動樣態偵測。",
+      "evidence": "E4",
+      "sources": [
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-05",
+      "date": "2026-08-20",
+      "vendor": "openai",
+      "product": "Codex v0.149.0 · Enterprise",
+      "axis": "devplatform",
+      "title": "Codex 代理儀表板 · workspace 範圍 Admin API · Personal Analytics",
+      "observed": "Codex v0.149.0 新增互動式代理儀表板做任務管理、工作目錄指令（/cd、/pwd、/cwd）、既有 session 排隊訊息、Vim 編輯增強、codex doctor 診斷擴充。企業版新增 workspace 範圍的成員管理 Admin API、Work 與 Codex 的 Personal Analytics、企業工作區站台共同編輯、公開 plugin 目錄 CSV 匯出。",
+      "evidence": "E4",
+      "sources": [
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-06",
+      "date": "2026-08-21",
+      "vendor": "openai",
+      "product": "GPT-5.6 Sol · ChatGPT",
+      "axis": "pricing",
+      "title": "GPT-5.6 Sol 降價 20%（三個月）· plugin 排序改依留存",
+      "observed": "GPT-5.6 Sol 於 API 與符合資格的 ChatGPT Work／Codex 方案降價 20%，為期三個月。plugin 探索排序改為優先呈現「安裝後仍持續使用」的工具。ChatGPT 另有長對話漸進載入、本地時間感知、iOS 與 Android 介面調整。",
+      "evidence": "E4",
+      "sources": [
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-07",
+      "date": "2026-08-06",
+      "vendor": "openai",
+      "product": "GPT-5.6 Sol",
+      "axis": "model",
+      "title": "★ GPT-5.6 Sol 推理力度滑桿（effort slider）",
+      "observed": "OpenAI 官方部署安全系統卡（deploymentsafety.openai.com，2026-08-06 發布、08-19 更正）：ChatGPT 推出更新版 GPT-5.6 Sol 與 GPT-5.6 Luna，取代 GPT-5.5 Instant。**Plus 與 Pro 使用者取得的更新版 GPT-5.6 Sol 帶有一個滑桿，可選擇 ChatGPT 為單次回應投入多少力度（effort）**。\n⚠️ **原 v1.1 併記的「Ultrafast 服務層級、較 Standard 快至多 14 倍」在此官方系統卡中未提及**，該項維持無官方佐證，已於 corrections FIX-7 標記。",
+      "evidence": "E2",
+      "sources": [
+        "https://deploymentsafety.openai.com/gpt-5-6-august-update"
+      ]
+    },
+    {
+      "id": "ANT-07",
+      "date": "2026-08-07",
+      "vendor": "anthropic",
+      "product": "Claude Managed Agents",
+      "axis": "model",
+      "title": "★ Session budget 硬性花費上限 · Advisor 顧問模型",
+      "observed": "官方原文：可為 Managed Agents session 設定 budget，即該 session 花費的硬性上限，以公開牌價計算。達到上限的 session 以 `budget_reached` stop reason 暫停，不再發起新的模型請求；變更或移除 budget 即恢復。Deployment 可套用同一 budget 至其啟動的每個 session。同日另推出 advisor：在 agent 的 multiagent roster 中以 `{\"type\": \"advisor\"}` 指定一個能力不低於 agent 本身的模型，供主執行緒在回合中途諮詢策略。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "id": "ANT-08",
+      "date": "2026-08-10",
+      "vendor": "anthropic",
+      "product": "Claude Sonnet 5",
+      "axis": "pricing",
+      "title": "★ Sonnet 5 導入價永久化 · 取消預定漲價",
+      "observed": "官方原文：Claude Sonnet 5 的導入價（$2／$10 per MTok）成為標準價；原定 2026-09-01 調升至 $3／$15 的計畫不會發生。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "id": "ANT-09",
+      "date": "2026-08-11",
+      "vendor": "anthropic",
+      "product": "Compliance API",
+      "axis": "governance",
+      "title": "★★ Compliance API 可取回使用者本機 session 逐字稿",
+      "observed": "官方原文：Compliance API 現可回傳在使用者機器上執行的 Cowork 與 Claude Code session 逐字稿（Claude Enterprise 組織 beta）。`GET /v1/compliance/apps/sessions/local` 列出全組織 session、`.../{session_id}` 取單一 session 中繼資料、`.../{session_id}/messages` 取其逐字稿，皆使用既有 Compliance Access Key 與 `read:compliance_user_data` scope。同日新增 `anthropic-workspace-id` 回應標頭。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "id": "ANT-01",
+      "date": "2026-08-14",
+      "vendor": "anthropic",
+      "product": "Anthropic 全公司",
+      "axis": "governance",
+      "title": "★ Claude 文字浮水印上線（SynthID-Text 取徑）",
+      "observed": "官方文章〈How Claude's text watermark works〉（2026-08-14）：採用 Google DeepMind 發表之 **SynthID-Text 取徑的一個版本**，透過修改選詞的隨機性來源嵌入浮水印，方法可追溯至 Scott Aaronson 2022 年的提案。**適用於未來所有 Claude 文字生成**；圖片檔（.png／.jpg／.svg）則改用 **C2PA content credentials** 這一業界標準中繼資料標籤，不是浮水印。目的為遵循歐盟 AI 法——Anthropic 已於 2026 年 7 月與約 190 個簽署方共同簽署 EU Code of Practice on Transparency of AI-Generated Content。官方稱對輸出品質與內容無實質影響、使用者評分無統計顯著差異、不產生額外 token、對速度影響可忽略、無成本增加。\n★ **官方明列限制**：浮水印只能指出「這段文字有多大可能**部分**由 Claude 撰寫」，無法區分原始生成與重度編輯；且**對短文本、選詞受限的事實性段落、以及需要精確輸出的程式碼，偵測效果較差**。",
+      "evidence": "E2",
+      "sources": [
+        "https://www.anthropic.com/news/claude-text-watermark",
+        "https://www.anthropic.com/news"
+      ]
+    },
+    {
+      "id": "ANT-02",
+      "date": "2026-08-18",
+      "vendor": "anthropic",
+      "product": "Claude Console",
+      "axis": "devplatform",
+      "title": "Workbench 更名 Playground",
+      "observed": "官方原文：Claude Console 的 Workbench 更名為 Playground，支援每一個 Messages API 參數，並內含展示 code execution 與 web search 等 API 功能的範本。每次執行都會顯示完整 SDK 請求與 API 回應。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "id": "ANT-03",
+      "date": "2026-08-19",
+      "vendor": "anthropic",
+      "product": "Claude API",
+      "axis": "devplatform",
+      "title": "★ computer use · Files API · Skills API · Admin API 出 beta；browser use 新推出",
+      "observed": "官方原文：computer use 工具以 `computer_toolset_20260801` 出 beta，不再需要 beta header，支援單回合批次動作、預設啟用 zoom、可經 `configs` 逐成員設定。**新推出** browser use 工具（`browser_toolset_20260801`）——由應用自行託管瀏覽器，在 viewport 內讀取頁面本身（可及性樹、元素、表單、分頁），在截圖點擊之外加上元素參照、表單輸入、分頁管理、下載回報與可選檔案上傳。兩套工具適用於 Claude Fable 5／Mythos 5／Opus 5／Sonnet 5／Opus 4.8。Files API 與 Agent Skills／Skills API（`/v1/skills`）出 beta。Claude Enterprise 的 Admin API 使用者管理端點出 beta。Managed Agents 可用 `allowed_domains`／`blocked_domains` 限制 `web_search` 與 `web_fetch` 可達網站。自架 sandbox 的 session 可掛載 memory store。Console session viewer 改版，新增時間軸縮圖、依模型請求分組的逐字稿，以及成本、原始事件、逐工具統計的 Inspector 面板。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "id": "ANT-04",
+      "date": "2026-08-20",
+      "vendor": "anthropic",
+      "product": "Claude Python SDK v1.0",
+      "axis": "devplatform",
+      "title": "Python SDK v1.0 · httpx → httpx2 · 移除已棄用介面",
+      "observed": "官方原文：Python SDK v1.0 的 HTTP 層由 `httpx` 改為 `httpx2`（一個持續維護、API 相容的 fork），需以 `httpx2` 建構自訂 `http_client`／`Timeout`／transport，若依賴會 patch `httpx` 的追蹤或 mock 套件則須在啟動時呼叫 `httpx2.alias_httpx()`。要求 Python 3.10 以上，移除舊 Text Completions API、Messages 方法上的 `temperature`／`top_p`／`top_k` 參數、tool runner 的 client-side `compaction_control`。非同步 client 的 `.with_raw_response` 結果改需 `await response.parse()`；`AnthropicBedrock` 未設 AWS region 時改為報錯而非預設 `us-east-1`。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.claude.com/docs/en/release-notes/overview"
+      ]
+    },
+    {
+      "id": "ANT-05",
+      "date": "2026-08-21",
+      "vendor": "anthropic",
+      "product": "Claude Security",
+      "axis": "governance",
+      "title": "★ Claude Mythos 5 進企業資安掃描 · $35M Defender Advantage Fund",
+      "observed": "官方部落格〈Bringing the cybersecurity capabilities of Claude Mythos 5 to more defenders〉（2026-08-21）：Mythos 5（自 2026 年 4 月起限定經審核之防守方使用）現透過三個管道開放——①Claude Security 為企業客戶掃描程式碼庫漏洞 ②資安廠商將 Mythos 整合進自家產品 ③Cyber Verification Program 擴大存取。新設 **US$35M 的 Defender Advantage Fund（代號 0xDAF）**，以 Claude credits 形式提供給改善開源軟體安全的組織，三個補助方向為：修補廣泛使用專案的實際漏洞、自動化掃描與修補使其他專案可複製、協助專案採取可抵禦整類攻擊的作法。Cyber Verification Program 擴大內容含 Opus 與 Sonnet 的防護降低、更廣的雙用途能力，Mythos 級存取即將開放。\n★ **關鍵存取控制設計（官方原文）**：終端使用者使用這些產品時「不是直接與 Mythos 互動」，而是「透過一個專門打造的介面，該介面在背景為特定任務執行 Mythos，使用者只收到該產品要提供的特定產物」，使用者「沒有辦法對模型下 prompt」。",
+      "evidence": "E2",
+      "sources": [
+        "https://claude.com/blog/bringing-claude-mythos-5-to-more-defenders",
+        "https://www.unite.ai/anthropic-deploys-claude-mythos-5-in-security-tools-35m-open-source-fund/"
+      ]
+    },
+    {
+      "id": "ANT-06",
+      "date": "2026-08-22",
+      "vendor": "anthropic",
+      "product": "Claude Code v2.1.239",
+      "axis": "pricing",
+      "title": "成本估算納入 1.1× US-only inference 溢價（資料駐留工作區）",
+      "observed": "claude-code 官方 CHANGELOG v2.1.239 原文：成本估算（`/cost`、狀態列、`--max-budget-usd`）現納入**資料駐留工作區（data-residency workspaces）的 1.1× US-only-inference 溢價**。v2.1.237 另載：新增內建 Concise 輸出風格（Claude 先給結果、略過前言與敘述）；修正使用 LLM gateway 或自訂 base URL 之 session 的 prompt caching。",
+      "evidence": "E2",
+      "sources": [
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "GOO-01",
+      "date": "2026-08-10",
+      "vendor": "google",
+      "product": "Gemini in Google Classroom",
+      "axis": "consumer-edu",
+      "title": "Classroom 擴及全年齡學生 · 情境化學習工具",
+      "observed": "Google Workspace Updates 官方：**2026-08-05** 教育者可在建立作業的流程中即時產生 Classroom 可用的評分規準（rubric），限 18 歲以上使用者。**2026-08-10** Gemini in Classroom 擴及 K-12 與高等教育**所有年齡層**學生（原限 18 歲以上），並提供情境化的起始提示以引導學生與 AI 工具互動。",
+      "evidence": "E2",
+      "sources": [
+        "https://workspaceupdates.googleblog.com/2026/08/"
+      ]
+    },
+    {
+      "id": "GOO-02",
+      "date": "2026-08-06",
+      "vendor": "google",
+      "product": "WeatherNext",
+      "axis": "model",
+      "title": "★ WeatherNext 氣旋預報登 Nature · 程式碼與權重開源",
+      "observed": "Google DeepMind 官方部落格（2026-08-06）：與合作者於 **Nature** 發表研究，在氣旋路徑、強度與風場結構預測上達 state-of-the-art。官方原文稱「三天預報的品質相當於先前模型只能提供的兩天」，即多出**超過 24 小時的預警前置時間**，改善幅度約相當於「十年的氣象學進展」。在 TPU 上不到一分鐘可產生 15 天預報；輸入解析度為 28×28 公里（較傳統模型粗 100 倍）。程式碼與模型權重於 GitHub 免費提供，三個版本：WeatherNext Cyclones、WeatherNext 2、WeatherNext 2-mini（可在公開 Colab notebook 的單一 TPU 上執行）。2025 大西洋颶風季實測中，美國國家颶風中心用它預測颶風 Melissa 的快速增強與登陸牙買加。\n⚠️ **來源矛盾（未取捨）**：官方頁只寫「免費提供」**未指明正式授權類型**；第三方報導（Open Source For You）稱為 **Apache 2.0**。",
+      "evidence": "E2",
+      "sources": [
+        "https://deepmind.google/blog/weathernext-ai-model-achieves-breakthrough-in-forecasting-cyclones/",
+        "https://www.opensourceforu.com/2026/08/google-deepmind-weathernext-ai/"
+      ]
+    },
+    {
+      "id": "GOO-03",
+      "date": "2026-08-12",
+      "vendor": "google",
+      "product": "SL2T · Gemini 整合",
+      "axis": "multimodal",
+      "title": "★ SL2T 手語轉文字模型上 Pixel 11 · 隱私設計為裝置端處理",
+      "observed": "Google DeepMind 官方部落格（2026-08-12）：SL2T 為「大規模多語手語轉文字翻譯模型」，於 Pixel 11 的 Gboard 與 Live Transcribe 上線、不額外收費，「更多裝置即將支援」。目前開放美國手語（ASL）轉英文，模型訓練資料涵蓋**超過 50 種手語、逾 100,000 小時**，其中約四分之一為 ASL。\n★ **隱私設計：影像不送到伺服器。** 裝置端模型只追蹤**姿勢關鍵點座標（pose landmark）**而非原始攝影機畫面，僅將幾何座標送往翻譯伺服器，原始影像即時丟棄。\n★ 聾人社群參與：成立 AI Sign Language Advisory Committee（AISLAC）串連全球聾人組織；由聾人 Googler Sam Sepah 從概念發想階段參與，資料蒐集與聾人夥伴合作、於聾人使用者研究中評估，並共同發表一份記載能力與限制的聯合影響報告。\n同期（2026-08-12）另宣布陸續整合 Granola、Wix、OpenTable、Ticketmaster、Pandora、iHeartRadio 等服務。",
+      "evidence": "E2",
+      "sources": [
+        "https://deepmind.google/blog/putting-sign-language-ai-into-users-hands/"
+      ]
+    },
+    {
+      "id": "GOO-04",
+      "date": "2026-08-13",
+      "vendor": "google",
+      "product": "Gemini 3.7 Flash",
+      "axis": "model",
+      "title": "★ Gemini 3.7 Flash 正式可用（GA）",
+      "observed": "官方 Gemini API changelog 載明：2026-08-13 `gemini-3.7-flash` 正式可用（GA），在軟體工程、網頁開發與代理式工作流上有大幅改善，並提供至 2026-12-31 的導入價。第三方資料另載程式能力於 FrontierCode 由 34.4% 提升至 43.6%、導入價 $0.75／$3.75 per 1M，且 Google 自家發布數據宣稱四項基準中三項勝過 Claude Sonnet 5 與 GPT-5.6 Terra；第三方比較則指出 GPT-5.6 Sol 在最難的代理式程式任務仍領先。",
+      "evidence": "E2",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/changelog",
+        "https://www.getmaxim.ai/articles/gpt-5-6-vs-gemini-3-7-flash-an-ai-model-comparison-for-2026/"
+      ]
+    },
+    {
+      "id": "GOO-06",
+      "date": "2026-08-19",
+      "vendor": "google",
+      "product": "Gemini in Workspace",
+      "axis": "agent",
+      "title": "Ask Gemini in Chat（8/26 上線）· 學生一年免費",
+      "observed": "Google Workspace Updates 官方：**2026-08-19** 宣布 Ask Gemini in Chat，**2026-08-26 上線**，可在 Chat 內搜尋 Workspace 資料、建立內容、管理任務與整理對話；**原 Gemini 側邊欄將對英文使用者退役**。**2026-08-17** Admin Console 新增 Admin Assist（側邊欄指引 ＋ AI 綜整的搜尋概覽），僅限 Business 版本的 super admin。**2026-08-20** 管理員可在 Gemini reports 儀表板取得 Google Chat 使用度量（組織與個人層級）。同期另有 Studio 代理式自動化的企業級安全控管（08-17）、Sheets Canvas 互動式資料視覺化（08-13）、Calendar 使用者封鎖（08-18）。官方 Gemini Apps release notes 另載 08-19 學生中心與一年免費方案。",
+      "evidence": "E2",
+      "sources": [
+        "https://workspaceupdates.googleblog.com/2026/08/",
+        "https://gemini.google/release-notes/"
+      ]
+    },
+    {
+      "id": "QWN-01",
+      "date": "2026-08-03",
+      "vendor": "qwen",
+      "product": "Qwen3.8-Max",
+      "axis": "model",
+      "title": "Qwen3.8-Max 發布 · 2.4T 稀疏 MoE · reasoning_effort 三檔（規格為第三方轉述）",
+      "observed": "阿里通義千問發布 Qwen3.8-Max，為該家族規模最大者，也是首次將 Max 級超大模型開源。總參數 2.4 兆、單次推理激活 950 億，採稀疏混合專家（Sparse MoE）架構。原生 128K 上下文，特殊場景可擴展至 1M token。由 3.7 的純文字定位升級為原生多模態（文字與影像輸入）。導入 reasoning_effort 三檔推理控制（xhigh／medium／low）。定價 $2／$6 per 1M（as of 2026-08-03）。⚠️ Qwen 官方 blog 未取得 8 月內容，本條維持 E4。",
+      "evidence": "E4",
+      "sources": [
+        "https://juejin.cn/post/7669935311557083163",
+        "https://segmentfault.com/a/1190000048115251"
+      ]
+    },
+    {
+      "id": "QWN-02",
+      "date": "2026-08",
+      "vendor": "qwen",
+      "product": "Qwen3.8-27B",
+      "axis": "model",
+      "title": "Qwen3.8-27B 稠密多模態 Agent 模型開源",
+      "observed": "開源稠密多模態 Agent 模型，參數 27B，原生支援 256K token 上下文，可經 YaRN 擴展至 1M token。",
+      "evidence": "E4",
+      "sources": [
+        "https://juejin.cn/post/7669935311557083163"
+      ]
+    },
+    {
+      "id": "KMI-01",
+      "date": null,
+      "vendor": "kimi",
+      "product": "Kimi K3",
+      "axis": "pricing",
+      "title": "⚠️ 7 月事實：K3 發布與限購公告（第三方轉述）",
+      "observed": "**7 月事實（E4，第三方媒體）**：K3 發布於 2026-07-16 或 07-17（來源矛盾未解），07-27 放出完整權重，總參數 2.8 兆、1M token 上下文。07-19 因算力不足宣布暫停新個人使用者訂閱（限購）。付費服務協議更新日 07-28、生效日 2026-08-04。\n★ **v1.1 據此推論「限購延續至 8 月」已撤回**（FIX-9）——8 月實況見 KMI-02。",
+      "evidence": "E4",
+      "sources": [
+        "https://platform.kimi.com/docs/pricing/promotion",
+        "https://www.esmchina.com/news/14390.html",
+        "https://www.bbtnews.com.cn/2026/0721/599958.shtml"
+      ]
+    },
+    {
+      "id": "MNX-01",
+      "date": null,
+      "vendor": "minimax",
+      "product": "MiniMax H3 · Music-3.0",
+      "axis": "multimodal",
+      "title": "⚠️ 本期官方零發布 · H3 權重於 8/3 上 Hugging Face",
+      "observed": "官方 release notes 載明：MiniMax H3（新一代開放通用多模態視訊模型）2026-07-31、Music-3.0 2026-07-16、MiniMax M3 2026-06-01。**8 月無任何官方發布條目。** 本期唯一相關事件為第三方報導稱 H3 權重於 2026-08-03 發布於 Hugging Face（E4，未經官方頁核實）。H3 規格：統一理解文字／影像／影片／聲音多模態上下文，生成原生雙聲道音視訊，最高 2K、15 秒，強調指令遵循與 V2V Motion Transfer。",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.minimaxi.com/docs/release-notes/models",
+        "https://huggingface.co/blog/ResterChed/minimax-h3-hailuo-3-0"
+      ]
+    },
+    {
+      "id": "ZAI-01",
+      "date": "2026-08-14",
+      "vendor": "zhipu",
+      "product": "GLM-5.3",
+      "axis": "model",
+      "title": "★★ GLM-5.3 發布 · 編程 +50% · 湧現式資安能力",
+      "observed": "智譜（Z.ai）2026-08-14 發布 GLM-5.3，官方技術部落格標題為 Frontier Coding with Emergent Cyber Capabilities。★ 基座模型與 GLM-5.2 完全相同，全部提升來自後訓練 Scaling——官方歸因於多約一個月的強化學習、更多可執行環境、更長任務與更強驗證器。自家 Code Bench 編程提升 50%；Terminal-Bench 3.0 由 4.6 升至 28.3；DeepSWE v1.1 由 46.2 升至 66.9，宣稱 Terminal-Bench 3.0 與 Agents' Last Exam(CLI) 開源第一。★ 資安能力湧現：CyberGym 漏洞發現達 state of the art，exploitation 基準較 GLM-5.2 翻倍以上。基座為 **743B 參數**（與 GLM-5.2 相同）。開源權重規劃於 Hugging Face zai-org 組織釋出。\n★ 官方另稱與資安團隊在真實程式碼庫上合作，已找出 **2,436 個真實世界漏洞、橫跨 269 個專案**，其中 **1,097 個為中高嚴重度**；最老的缺陷可追溯約 40 年，漏洞平均存活 **26.6 年**才被發現。官方描述模型「能推理完整的 exploitation chain，而非只找出孤立的 bug」。⚠️ 上述數字為廠商自宣（E6），未經獨立驗證。\n\n★ **官方 API 文件（docs.z.ai/guides/llm/glm-5.3，2026-08-23 取得，E2）補充：**\n・**`reasoning_effort` 三檔：`low` ／ `high` ／ `max`（預設 `max`）**——命名與 Qwen 的 xhigh／medium／low 不同。\n・**推理必須啟用**：`thinking.type: disabled` 不再支援，必須改為 `enabled`。\n・**僅支援純文字輸入**，1M token 上下文，最大輸出 128K token。\n・能力：thinking mode、串流、function calling、context caching、結構化輸出（JSON）。\n・官方文件確認資安數據：CyberGym 漏洞發現基準達至今最佳表現，識別出 **2,436 個真實世界漏洞、橫跨 269 個專案，含 1,097 個中高嚴重度**。\n・**官方文件未提及開源或開放權重。**",
+      "evidence": "E2",
+      "sources": [
+        "https://docs.z.ai/guides/llm/glm-5.3",
+        "https://finance.sina.com.cn/tech/digi/2026-08-14/doc-ininhhrs2630952.shtml",
+        "https://www.explainx.ai/blog/glm-5-3-launch-cyber-defense-benchmarks-august-2026"
+      ]
+    },
+    {
+      "id": "DSK-01",
+      "date": "2026-08-21",
+      "vendor": "deepseek",
+      "product": "DeepSeek-V4-Flash-Vision-Exp",
+      "axis": "model",
+      "title": "★ DeepSeek-V4-Flash-Vision-Exp · 影像 384 token 計價上限 · 免費 Files API",
+      "observed": "DeepSeek 官方 API 文件公告（2026-08-21）：DeepSeek-V4-Flash-Vision-Exp 為多模態模型，文字任務（agent、推理、世界知識）表現與 DeepSeek-V4-Flash 相當；多模態 agent 表現大幅改善，官方稱在相關基準上「接近 Opus-4.8」。\n★ **同時支援 Chat Completions、Messages 與 Responses 三種 API**，影像輸入可經 base64、URL 或 Files API 傳入。\n★ **計價：影像 tokenize 後計費，每張最高 384 token，按 V4-Flash 費率計。**另推出**免費的 Files API**，影像上傳一次即可用 ID 跨多次請求引用，免除重複上傳。",
+      "evidence": "E2",
+      "sources": [
+        "https://api-docs.deepseek.com/news/news260821"
+      ]
+    },
+    {
+      "id": "BYT-01",
+      "date": "2026-08-05",
+      "vendor": "bytedance",
+      "product": "Seed 系列",
+      "axis": "agent",
+      "title": "★ SeedRealtime 全雙工音視訊互動 LLM（8/5）· 生成線則停在 7 月",
+      "observed": "Bytedance Seed 官方部落格（seed.bytedance.com/blog，2026-08-23 取得）：**2026-08-05 發布 SeedRealtime Audio-Visual Full-Duplex LLM**，為結合音訊與視覺能力的全模態互動系統（omni-modal interaction system）。\n★ **8 月僅此一筆。** 生成線的三筆均在 7 月：Seedance 2.5（07-31，主打 One-take Creation 與彈性參考）、Seed Audio 1.0（07-20，由語音輸入擴展至生成式音訊製作）、Seedream 5.0 Pro（07-08，設計導向的視覺生成模型）。",
+      "evidence": "E2",
+      "sources": [
+        "https://seed.bytedance.com/blog"
+      ]
+    },
+    {
+      "id": "OAI-08",
+      "date": "2026-08",
+      "vendor": "openai",
+      "product": "ChatGPT · API",
+      "axis": "deprecation",
+      "title": "★ 退役清單：o3（8/26）· DALL·E GPT（8/30）· Atlas（8/9）",
+      "observed": "o3 於 2026-08-26 自 ChatGPT 退役，經 90 天日落期（GPT-4.5 已於 2026-06-26 退役，30 天日落期）。官方 DALL·E GPT 於 2026-08-30 自 ChatGPT 退役，官方建議使用者先行下載欲保留的圖片。Atlas 於 2026-08-09 停止運作。ChatGPT for PowerPoint 對企業客戶免費至 2026-08-06，之後改按 token 計價。另 GPT-5.4 mini 推送至 ChatGPT，Free 與 Go 使用者可經 + 選單的 Thinking 使用。",
+      "evidence": "E4",
+      "sources": [
+        "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "https://releasebot.io/updates/openai"
+      ]
+    },
+    {
+      "id": "OAI-09",
+      "date": "2026-08-06",
+      "vendor": "openai",
+      "product": "GPT-5.6 Sol",
+      "axis": "model",
+      "title": "★ GPT-5.6 Sol 評估：事實錯誤率降約 60% · CTF 飽和於 97.06%",
+      "observed": "官方部署安全系統卡（2026-08-06）對比 GPT-5.5 Instant：醫療 HealthBench Professional +15.6、HealthBench +3.6、HealthBench Hard +8.5；事實性方面「在三組 prompt set 上整體降低約 **60%** 的事實錯誤率，且改善具統計顯著性與一致性」；★ 資安方面，在 Capture-The-Flag 挑戰上「**飽和該評估於 97.06%**」。",
+      "evidence": "E2",
+      "sources": [
+        "https://deploymentsafety.openai.com/gpt-5-6-august-update"
+      ]
+    },
+    {
+      "id": "KLG-01",
+      "date": null,
+      "vendor": "kling",
+      "product": "可靈 Kling",
+      "axis": "multimodal",
+      "title": "⚠️ 官方發布紀錄未取得（非「未發布」）· 3.0 系列為 2 月發布",
+      "observed": "快手可靈 AI 於 2026-02-05 上線 3.0 系列，含可靈視頻 3.0、可靈視頻 3.0 Omni、可靈圖片 3.0、可靈圖片 3.0 Omni 四款，主打「智能分鏡」系統與「原生音畫同步」，支援最長 15 秒連續高清影片，採 All-in-One 統一多模態體系涵蓋圖像生成到後期編輯全鏈路。**8 月的官方發布紀錄未取得**（官方站無法擷取），第三方亦未見 8 月發布報導——⚠️ 兩者都不足以斷言「沒有發布」。\n★ 補（E4，第三方）：官方 API 現行模型版本含 **Kling O1**（統一多模態模型，支援影片參考、轉換與風格遷移）、**2.6**（原生音訊，可生成同步語音與音效）、2.1（語義理解增強）、1.6。另有「數位人 2.0 Pro」。",
+      "evidence": "E4",
+      "sources": [
+        "https://zhuanlan.zhihu.com/p/2002832521004590013"
+      ]
+    },
+    {
+      "id": "PXV-01",
+      "date": null,
+      "vendor": "pixverse",
+      "product": "PixVerse",
+      "axis": "multimodal",
+      "title": "⚠️ 本期未檢索到發布 · V6 為 3 月發布",
+      "observed": "愛詩科技於 2026-03-30 發布 PixVerse V6，在維持秒級生成速度下改善人物真實感、複雜運動表現、物理模擬與聲畫協同，生成時長最長 15 秒；宣稱於 Artificial Analysis 榜單位列全球第二。8 月未檢索到新發布。\n★ 官方網站部落格（2026-07-08 的評測文）確認 V6 發布日為 2026-03-30，並載明能力為 1–15 秒生成、360p 至 1080p、可切換音訊、支援多片段，涵蓋文生影片／圖生影片／轉場／影片延伸／參考生影片工作流與整合式音訊生成。**該頁未提及 3 月之後的任何新版本。**",
+      "evidence": "E2",
+      "sources": [
+        "https://www.pixverse.ai/en/blog/pixverse-v6-ai-video-generator-review",
+        "https://zhidx.com/p/544966.html"
+      ]
+    },
+    {
+      "id": "ALI-01",
+      "date": null,
+      "vendor": "qwen",
+      "product": "HappyHorse 1.0／1.1",
+      "axis": "multimodal",
+      "title": "★★ HappyHorse ＝ 阿里巴巴淘天未來生活實驗室的影片模型（廠商識別已解決）",
+      "observed": "**廠商識別（FIX-11）**：HappyHorse 為阿里巴巴**淘天未來生活實驗室（Taotian Future Life Lab）**開發之影片生成模型。2026-04-07 以匿名身分出現於 Artificial Analysis Video Arena，**在 Text-to-Video 與 Image-to-Video 兩個類別同時取得 Elo 排名第一**；阿里於同週承認為自家模型。2026-04-27 經 fal 開放開發者與企業 API，四個端點：t2v／i2v／r2v／video-edit。\n**技術規格（E4）**：150 億參數的統一 Transformer，**單次前向同時生成同步影音**，原生支援七種語言對嘴；1080p 於單張 NVIDIA H100 上約 38 秒。\n**★ 阿里雲百鍊官方文件（help.aliyun.com，E2）**：\n・`happyhorse-1.1-t2v／i2v／r2v` — 480P／720P／1080P，3–15 秒，含音訊。\n・**`happyhorse-1.1-r2v` 的用途官方寫明為「以參考圖維持角色在不同場景間的一致性」。**\n・`happyhorse-1.0-t2v／i2v／r2v／video-edit` — 720P／1080P，3–15 秒，含音訊；video-edit 可依文字指令做風格轉換與元素替換。\n・官方文件**未載明定價與發布日期**。\n**團隊（E4）**：由張迪帶領——15 年 AI 資歷，曾任快手 VP，**為 Kling AI 的技術架構師**，2025 年底回到阿里。",
+      "evidence": "E2",
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/video-generate-edit-model/",
+        "https://developer.aliyun.com/article/1742768",
+        "https://developer.aliyun.com/article/1752814",
+        "https://datanorth.ai/news/alibaba-launches-happyhorse-video-model",
+        "https://fal.ai/happyhorse-1.0"
+      ]
+    },
+    {
+      "id": "QWN-03",
+      "date": "2026-08",
+      "vendor": "qwen",
+      "product": "Qwen3.8-Max",
+      "axis": "devplatform",
+      "title": "★ Qwen3.8-Max 官方接入規格：三種 API 格式相容 · 五個區域",
+      "observed": "阿里雲百鍊官方模型文件（help.aliyun.com/zh/model-studio/models，2026-08-23 取得）確認：qwen3.8-max 於**華北2（北京）、新加坡、日本（東京）、德國（法蘭克福）、美國（維吉尼亞）**五個區域提供。\n★ **支援三種接入模式：OpenAI 相容、Anthropic 相容、DashScope 原生 API。**\n模態方面文件泛稱支援「文本、圖像、音頻、視頻等多種模態」。⚠️ 該文件未載明參數量、上下文長度、定價，亦**未提及 qwen3.8-27b**。",
+      "evidence": "E2",
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/models"
+      ]
+    },
+    {
+      "id": "KMI-02",
+      "date": "2026-08-23",
+      "vendor": "kimi",
+      "product": "Kimi API 平台",
+      "axis": "pricing",
+      "title": "★ 官方定價頁現況：K3 正常販售 · 新用戶券不適用 · 官方建議成本敏感者選 k2.6",
+      "observed": "Kimi 官方 API 開放平台定價頁（platform.kimi.com/docs/pricing/promotion，2026-08-23 取得）：**K3 為正常付費販售之模型**，輸入輸出統一按 token 計價，快取命中與未命中分別計費。新使用者完成個人或企業認證可得 15 元抵用券，**但該券不適用於 Kimi K3**。頁面建議「若對成本敏感可選 kimi-k2.6」。速率限制依累計儲值金額分級，更高門檻需聯繫銷售。專案達每日預算上限後「系統將自動拒絕該專案的所有 API 請求」。\n★ **該頁未見任何限購公告，亦未見「建議日常工作續用 K2.7 Code」之說明。**",
+      "evidence": "E2",
+      "sources": [
+        "https://platform.kimi.com/docs/pricing/promotion"
+      ]
+    },
+    {
+      "id": "ALI-02",
+      "date": null,
+      "vendor": "qwen",
+      "product": "通義萬相 Wan 2.6／2.7",
+      "axis": "multimodal",
+      "title": "★ 通義萬相 Wan ＝ 阿里的第二套影片方案（與 HappyHorse 同社內競爭）",
+      "observed": "**廠商識別（FIX-13）**：Wan（萬相）為阿里巴巴通義實驗室的生成模型系列，與 Qwen、HappyHorse 同屬阿里但為不同產品線。\n**★ 阿里雲百鍊官方 API 文件（E2）**：`wan2.7-r2v`／`wan2.7-r2v-2026-06-12` 支援參考生影片，**多模態輸入（圖像、影片、音訊），用以實現跨場景的角色一致性**。720P／1080P（預設 1080P）；有影片參考時 2–10 秒、無影片參考時 2–15 秒（預設 5 秒）；**參考項目最多 5 個**（圖片與影片合計），**每個參考元素限單一角色**；長寬比支援 16:9／9:16／1:1／4:3／3:4。\n**Wan2.7 整體（E4）**：2026 年 4 月初發布，分 Wan2.7-Video 與 Wan2.7-Image 兩模組。影片四大能力：文生影片、圖生影片、參考生影片、影片編輯；支援一句話改片、2 秒延展至 15 秒、動作模仿。圖片模組強調臉部客製、色盤控制、3K Token 超長文字渲染、互動式編輯。三個管道可用：千問 App、萬相官網、阿里雲百鍊 API。",
+      "evidence": "E2",
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/wan-video-to-video-api-reference",
+        "https://tongyi.aliyun.com/news?id=pxwhvf/suodqg/qkhh70wdrlgwogs2",
+        "https://www.ai-indeed.com/encyclopedia/18760.html"
+      ]
+    },
+    {
+      "id": "BYT-02",
+      "date": "2026-07-08",
+      "vendor": "bytedance",
+      "product": "Seedream 5.0 Pro",
+      "axis": "multimodal",
+      "title": "★ Seedream ＝ 字節跳動旗艦圖片模型（BytePlus／火山引擎）· 14 張參考圖",
+      "observed": "**廠商識別（FIX-13）**：Seedream 為字節跳動旗艦圖片生成模型系列，經 BytePlus 與火山引擎（Volcano Engine）方舟平台提供。\n**架構（E4）**：統一的生成—編輯架構——文生圖、單圖編輯、多圖融合、批次序列生成**全部走同一個 `/v1/images/generations` 端點**，僅參數不同。\n**Seedream 5.0（E4）**：多模態 Transformer，生成前先做思維鏈（CoT）視覺推理，把複雜提示拆成邏輯步驟；**可即時搜尋網路**取得時事資訊；**可分析多達 14 張參考圖以維持一致性**；輸出 2K／4K。\n**Seedream 5.0 Pro 於 2026-07-08 發布**，針對商用創作者的四個痛點：文字穩定性、版面清晰、局部修改不影響整體、角色與品牌視覺的一致重用。現行三個版本並存（5.0／4.5／4.0）。",
+      "evidence": "E4",
+      "sources": [
+        "https://docs.volcengine.com/docs/82379/1541523?lang=zh",
+        "https://zhuanlan.zhihu.com/p/2058627990901241271",
+        "https://www.nano-banana.cn/ai-models/seedream-5-0/"
+      ]
+    },
+    {
+      "id": "BYT-03",
+      "date": null,
+      "vendor": "bytedance",
+      "product": "Dola-Seed-2.0",
+      "axis": "model",
+      "title": "★★ Dola-Seed-2.0 ＝ 字節跳動閉源模型 —— 推翻「中國陣營＝開源」的隱含假設",
+      "observed": "**廠商識別（FIX-13）**：Dola-Seed-2.0 為字節跳動發布之模型系列，含 Pro／Lite／Mini 通用模型與 Code 模型。\n**表現（E4）**：官方稱 19 項基準測試中取得 12 項第一；LMArena 全球榜第 9、國內第一，編碼任務第 7、視覺理解第 4；數學推理、程式生成、多模態理解表現突出。\n**★ 授權（E4）**：**與其他採 MIT 開源授權的中國大模型不同，Dola-Seed-2.0 為閉源**，第三方分析稱此反映字節「建立技術護城河、標示商業化路徑」的策略。\n**通路**：Pro 版於抖音桌面版與網頁版提供；Code 版整合進字節的 AI 程式產品 TRAE；API 服務經火山引擎提供。",
+      "evidence": "E4",
+      "sources": [
+        "https://blog.csdn.net/xiaobaiwsc/article/details/159770489",
+        "https://zhuanlan.zhihu.com/p/2023148389789877813"
+      ]
+    }
+  ],
+  "_public_build": {
+    "built_at": "2026-08-31",
+    "source": "本檔為對外產物，不是原稿。原稿在內部資料集，改內容請改原稿後重跑 scripts/atkl/redact.py。",
+    "excluded_fields": {
+      "compiled_by": "含內部人員姓名 → 對外重寫為編輯部",
+      "evidence_note": "含內部專案與能力描述 → 對外重寫為讀者導向的可信度聲明",
+      "features[].meaning": "整段為內部決策含義（對哪個專案有影響、建議誰做什麼）",
+      "features[].date_note": "記錄的是內部查證過程與指認來源",
+      "features[].platform_note": "自家平台上架了哪些型號，屬商業揭露決策，不是脫敏問題",
+      "cross_reads": "判讀層整塊為內部含義；對外版須另寫 implication 欄位",
+      "gaps": "缺口敘述含內部 owner 與專案代號",
+      "corrections": "修訂紀錄含內部人員與專案",
+      "external_review": "外部覆核紀錄含內部脈絡與成本",
+      "platform_gap": "自家平台完整型號與定價清單，屬商業揭露決策，不是脫敏問題",
+      "kol": "註記含公司名；影片清單本身可對外，待另行處理"
+    },
+    "known_omission": "★ 本對外版不含判讀層。每一筆只有「廠商宣布了什麼」（observed）與它的證據強度、原始出處，沒有「這代表什麼」。原因是內部判讀整段是內部決策含義，塗黑之後不會變成對外版。對外判讀層（implication）尚未撰寫——這是缺，不是零。",
+    "license": "資料採 CC BY 4.0（建議值，待正式追認）；引用請標明來源與 measured_at。"
+  }
+}

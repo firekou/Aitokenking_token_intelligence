@@ -1,0 +1,33 @@
+name: 提報資訊源（我們漏了誰）
+description: 告訴我們有哪個廠商、哪個官方頁沒有被納入
+title: "[source] "
+labels: ["source-suggestion", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感謝提報。**提報一律進入待審，由編輯部判讀後才會進表**——
+        偵測自動、判讀人工、發布人工，三段不得合併。
+  - type: input
+    id: vendor
+    attributes: { label: 廠商／產品名稱, placeholder: 例：Mistral AI }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes:
+      label: 官方來源網址
+      description: 請給**官方**的 release notes／changelog／API 文件頁，不要給媒體轉述。
+      placeholder: https://…
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes:
+      label: 這是什麼類型的來源
+      options: [release-notes, changelog, api-docs, blog, rss, 其他]
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: 為什麼它該被納入
+      description: 最有用的回答是「它會改變某個選型或成本決定」，而不是「它很有名」。
+    validations: { required: true }

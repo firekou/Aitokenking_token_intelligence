@@ -1,0 +1,37 @@
+{
+  "schema": "atk-token-intelligence/source-registry/v1",
+  "title": "資訊源清單",
+  "updated_at": "2026-08-31",
+  "why_public": "一張表的可信度不在它說了什麼，在它看的是哪裡、以及它承認自己沒看哪裡。這份清單公開，是為了讓任何人都能指出我們漏了誰——公開缺口比藏起來更有機會被補上。",
+  "how_to_contribute": {
+    "missing_source": "開一個 Issue（範本：suggest-source），告訴我們漏了哪個廠商或哪個官方頁。",
+    "wrong_entry": "開一個 Issue（範本：report-error），指出哪一筆錯了、正確的是什麼、出處在哪。",
+    "review": "★ 提報一律進入待審，由編輯部判讀後才會進表。偵測自動、判讀人工、發布人工——三段不得合併。"
+  },
+  "fetch_policy": [
+    "只讀官方 RSS／Atom／changelog 與官方文件頁。",
+    "抓取前先讀該站 robots.txt，禁止即記為 blocked，不硬抓。",
+    "使用誠實的 User-Agent，不偽裝成瀏覽器、不輪換 IP。",
+    "★ 對方明確不想要你做的事，不看它用哪一層擋你——UA 閘控與 IP 層 429 是同一件事的兩種說法。",
+    "自動抓進來的一律進 data/inbox/ 待審區，不直接上表。"
+  ],
+  "sources": [
+    { "vendor": "openai", "label": "OpenAI", "url": "https://help.openai.com/en/collections/3742473-changelog", "type": "changelog", "status": "blocked", "note": "本工具存取回 HTTP 403。⚠️ 取得失敗 ≠ 未發布——該廠商條目因此多為 E4。" },
+    { "vendor": "anthropic", "label": "Anthropic", "url": "https://docs.anthropic.com/en/release-notes/overview", "type": "release-notes", "status": "ok", "note": "本期主要 E2 來源。" },
+    { "vendor": "google", "label": "Google", "url": "https://blog.google/technology/ai/", "type": "blog", "status": "ok", "note": "本期主要 E2 來源。" },
+    { "vendor": "qwen", "label": "阿里巴巴 · 通義千問／萬相", "url": "https://help.aliyun.com/zh/model-studio/", "type": "api-docs", "status": "partial", "note": "API 文件可取得（E2），8 月官方 blog 未取得。" },
+    { "vendor": "alibaba-taotian", "label": "阿里巴巴 · 淘天未來生活實驗室（HappyHorse）", "url": "https://help.aliyun.com/zh/model-studio/", "type": "api-docs", "status": "ok", "note": "廠商歸屬曾為未識別，經指認後查證確認。" },
+    { "vendor": "kimi", "label": "Moonshot · Kimi", "url": "https://platform.moonshot.cn/docs", "type": "api-docs", "status": "partial", "note": "無官方 8 月發布頁。" },
+    { "vendor": "minimax", "label": "MiniMax", "url": "https://platform.minimaxi.com/document", "type": "api-docs", "status": "ok", "note": null },
+    { "vendor": "zai", "label": "智譜 Z.ai", "url": "https://z.ai/blog", "type": "blog", "status": "ok", "note": null },
+    { "vendor": "bytedance", "label": "字節跳動 · Seed／Seedream／Dola-Seed", "url": "https://www.volcengine.com/docs/82379", "type": "api-docs", "status": "partial", "note": "多數條目為第三方轉述（E4）。" },
+    { "vendor": "deepseek", "label": "DeepSeek", "url": "https://api-docs.deepseek.com/news", "type": "news", "status": "ok", "note": null },
+    { "vendor": "kling", "label": "快手 · 可靈 Kling", "url": "https://app.klingai.com/", "type": "site", "status": "blocked", "note": "官方站無法擷取。⚠️ 未取得 ≠ 未發布。" },
+    { "vendor": "pixverse", "label": "PixVerse", "url": "https://platform.pixverse.ai/", "type": "site", "status": "unknown", "note": "尚未建立自動取得路徑。" }
+  ],
+  "known_gaps": [
+    "★ 12 家之外的廠商完全不在本表範圍內——涵蓋範圍錯，結論就錯，這是本表最常見的失效方式。",
+    "OpenAI 與 Kling 兩家的官方頁本工具取不到，其條目證據強度因此偏低。",
+    "各模型的商用授權、版權歸屬、資料留存政策均未查閱。"
+  ]
+}

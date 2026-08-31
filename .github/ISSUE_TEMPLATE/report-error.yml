@@ -1,0 +1,26 @@
+name: 提報錯誤（哪一筆寫錯了）
+description: 指出表上某一筆的事實錯誤、過期資訊或來源問題
+title: "[error] "
+labels: ["correction", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **被指出錯誤是這張表最有價值的輸入。**
+        過去每一次缺口被補上，都是因為它被印在頁面上而不是被藏起來。
+  - type: input
+    id: entry
+    attributes:
+      label: 條目 ID
+      description: 卡片上的編號，例如 ANT-09、ALI-01
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: 哪裡錯了 }
+    validations: { required: true }
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正確的是什麼，出處在哪
+      description: ★ 請附**可點的原始出處**。沒有出處的更正，我們無法採用——這對你我都一樣。
+    validations: { required: true }

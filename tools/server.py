@@ -37,7 +37,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 REPO = Path(os.environ.get("REPO_ROOT", Path(__file__).resolve().parents[1]))
-DATA_DIR = REPO / "data" / "radar"
+# ★ 預設服務對外版（tools/redact.py 的產物）。
+#   內部原稿只有在 INTERNAL=1 時才會被讀到——**預設值必須是最嚴格的那一個**，
+#   因為忘記設定的那一次，錯的方向應該是「少給」不是「多給」。
+INTERNAL = os.environ.get("INTERNAL", "").strip() in ("1", "true", "yes")
+PUBLIC_DIR = REPO / "public" / "radar"
+INTERNAL_DIR = REPO / "data" / "radar"
+DATA_DIR = INTERNAL_DIR if (INTERNAL and INTERNAL_DIR.is_dir()) else PUBLIC_DIR
 EVENTS_DIR = REPO / "data" / "events"
 BENCH_FILE = REPO / "data" / "benchmarks" / "real-task-benchmarks.json"
 
@@ -85,6 +91,16 @@ def load_events() -> list[dict]:
         except json.JSONDecodeError as exc:
             out.append({"_error": f"{f.name} 無法解析：{exc}"})
     return out
+
+
+def load_sources() -> dict | None:
+    f = REPO / "data" / "sources" / "registry.json"
+    if not f.is_file():
+        return None
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return {"_error": f"registry.json 無法解析：{exc}"}
 
 
 def load_bench() -> dict | None:
@@ -147,6 +163,18 @@ h2 .n{color:var(--dim);font-weight:400;font-size:14px;margin-left:8px}
 .banner{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
   border-radius:8px;padding:12px 16px;margin:18px 0;font-size:13.5px;line-height:1.7}
 .periods{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.filt{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:26px 0 4px;
+  padding:13px 15px;background:var(--card);border:1px solid var(--line);border-radius:9px;
+  position:sticky;top:0;z-index:9}
+.filt input,.filt select{font:inherit;font-size:13.5px;padding:6px 10px;border-radius:7px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.filt input{flex:1;min-width:190px}
+.filt .cnt{font-size:12.5px;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums}
+.filt button{font:inherit;font-size:13px;padding:6px 12px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line);background:var(--bg);color:var(--dim)}
+.filt button:hover{border-color:var(--accent);color:var(--accent)}
+.vhide{display:none!important}
+.cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
 .nav a{color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
 .nav a:hover{color:var(--accent)}
@@ -252,6 +280,54 @@ def page(title: str, body: str) -> bytes:
 
 
 # ── 各區塊 ────────────────────────────────────────────────────────────────
+def sec_filter(d) -> str:
+    vs = "".join(f'<option value="{e(v["id"])}">{e(v["label"])}</option>'
+                 for v in d.get("vendors", []))
+    ax = "".join(f'<option value="{e(a["id"])}">{e(a["label"])}</option>'
+                 for a in d.get("axes", []))
+    n = len(d.get("features", []))
+    return f'''<div class="filt">
+<input id="q" type="search" placeholder="搜尋型號、功能、廠商…（例：r2v、cache、退役）" autocomplete="off">
+<select id="fv"><option value="">全部廠商</option>{vs}</select>
+<select id="fa"><option value="">全部功能軸</option>{ax}</select>
+<select id="fe"><option value="">全部證據強度</option>
+<option value="E1">E1 技術實測</option><option value="E2">E2 官方文件</option>
+<option value="E3">E3 權威登錄</option><option value="E4">E4 平台訊號</option>
+<option value="E5">E5 LLM 探測</option><option value="E6">E6 自評</option></select>
+<button id="fr" type="button">清除</button>
+<span class="cnt" id="fc">{n} / {n} 筆</span></div>
+<script>
+(function(){{
+  var q=document.getElementById('q'),fv=document.getElementById('fv'),
+      fa=document.getElementById('fa'),fe=document.getElementById('fe'),
+      fc=document.getElementById('fc'),fr=document.getElementById('fr'),
+      cards=[].slice.call(document.querySelectorAll('.card.f'));
+  function apply(){{
+    var t=q.value.trim().toLowerCase(),v=fv.value,a=fa.value,ev=fe.value,n=0;
+    cards.forEach(function(c){{
+      var ok=(!t||c.dataset.hay.indexOf(t)>=0)&&(!v||c.dataset.vendor===v)
+           &&(!a||c.dataset.axis===a)&&(!ev||c.dataset.ev===ev);
+      c.classList.toggle('vhide',!ok); if(ok)n++;
+    }});
+    fc.textContent=n+' / '+cards.length+' 筆';
+    // 整區沒有命中就把該區標題也收起來，避免留下一排空標題
+    [].slice.call(document.querySelectorAll('h2')).forEach(function(h){{
+      var el=h.nextElementSibling,any=false,seen=false;
+      while(el&&el.tagName!=='H2'){{
+        if(el.classList&&el.classList.contains('f')){{seen=true;
+          if(!el.classList.contains('vhide'))any=true;}}
+        el=el.nextElementSibling;
+      }}
+      if(seen)h.classList.toggle('vhide',!any);
+    }});
+  }}
+  [q,fv,fa,fe].forEach(function(el){{el.addEventListener('input',apply);}});
+  fr.addEventListener('click',function(){{q.value='';fv.value='';fa.value='';fe.value='';apply();}});
+  // ★ 篩選只動畫面，不動資料、不寫回任何地方，重整就回到全部。
+}})();
+</script>'''
+
+
 def sec_matrix(d, vendors, axes, regions, feats) -> str:
     rows = []
     for ax in axes:
@@ -321,7 +397,7 @@ def sec_cross(d) -> str:
         out.append(f'<div class="card"><div class="hd"><span class="date">{e(c.get("id"))}</span>'
                    f'<h3>{e(c.get("title"))}</h3></div>'
                    f'<div class="block obs"><span class="tag">依據 · OBSERVED</span>{e(c.get("body"))}</div>'
-                   f'<div class="block mean"><span class="tag">意義 · 兌心科技詮釋</span>{e(c.get("so_what"))}</div>'
+                   f'<div class="block mean"><span class="tag">意義 · 編輯部詮釋</span>{e(c.get("so_what"))}</div>'
                    f'{fals}{res}</div>')
     n_done = sum(1 for c in d.get("cross_reads", []) if c.get("falsification_result"))
     return (f'<h2>② 跨區域判讀<span class="n">{len(out)} 條　·　'
@@ -350,7 +426,7 @@ def sec_platform(d) -> str:
         f'<div class="card"><div class="hd"><span class="date">{e(x.get("id"))}</span>'
         f'<h3>{e(x.get("title"))}</h3></div>'
         f'<div class="block obs"><span class="tag">觀察 · OBSERVED</span>{e(x.get("body"))}</div>'
-        f'<div class="block mean"><span class="tag">意義 · 兌心科技詮釋</span>{e(x.get("so_what"))}</div></div>'
+        f'<div class="block mean"><span class="tag">意義 · 編輯部詮釋</span>{e(x.get("so_what"))}</div></div>'
         for x in pg.get("findings", []))
     return (f'<h2>③ {e(pg.get("title"))}<span class="n">{ev_badge(pg.get("evidence", "E1"))}'
             f'　實測於 {e(pg.get("measured_at"))}</span></h2>'
@@ -380,15 +456,22 @@ def sec_detail(d, vendors, axes, regions, feats) -> str:
                 note = f'<div class="notice">{e(f["date_note"])}</div>' if f.get("date_note") else ""
                 srcs = "".join(f'<a href="{e(u)}" target="_blank" rel="noopener">'
                                f'{e(u.split("//")[-1][:56])}…</a>' for u in f.get("sources", []))
+                # ★ 對外資料集沒有 meaning。不補一句話填滿版面——缺就讓它缺。
+                mean = (f'<div class="block mean"><span class="tag">意義 · 編輯部詮釋</span>'
+                        f'{e(f.get("meaning"))}</div>') if f.get("meaning") else ""
+                hay = " ".join(str(f.get(k) or "") for k in
+                               ("id", "title", "observed", "product", "vendor")).lower()
                 det.append(
-                    f'<div class="card"><div class="hd">'
+                    f'<div class="card f" data-vendor="{e(f.get("vendor"))}" '
+                    f'data-axis="{e(f.get("axis"))}" data-ev="{e(f.get("evidence"))}" '
+                    f'data-hay="{e(hay)}"><div class="hd">'
                     f'<span class="date">{e(f.get("date") or "日期未取得")}</span>'
                     f'<span class="pill" style="background:{e(v.get("color", "#888"))}">{e(f.get("product"))}</span>'
                     f'<span class="axis">{e(axmap.get(f.get("axis"), f.get("axis")))}</span>'
                     f'{ev_badge(f.get("evidence", "—"))}</div>'
                     f'<h3>{e(f.get("title"))}</h3>{note}'
                     f'<div class="block obs"><span class="tag">觀察 · OBSERVED</span>{e(f.get("observed"))}</div>'
-                    f'<div class="block mean"><span class="tag">意義 · 兌心科技詮釋</span>{e(f.get("meaning"))}</div>'
+                    f'{mean}'
                     f'<div class="src">來源：{srcs or NO_SRC}</div></div>')
     return "".join(det)
 
@@ -454,8 +537,10 @@ def sec_gaps(d) -> str:
 
 # ── 版面組裝 ──────────────────────────────────────────────────────────────
 def nav(cur: str) -> str:
-    items = [("/", "① 新功能表 Feature Radar"), ("/events", "② 型號變動 Events"),
-             ("/benchmarks", "③ 真實任務 Benchmark")]
+    items = [("/", "功能表 Feature Radar"), ("/sources", "資訊源與提報"),
+             ("/api/v1", "API")]
+    if INTERNAL:
+        items += [("/events", "型號變動 Events"), ("/benchmarks", "Benchmark（內部）")]
     return ('<div class="nav">'
             + "".join(f'<a href="{h}" class="{"on" if h == cur else ""}">{e(t)}</a>'
                       for h, t in items)
@@ -467,12 +552,58 @@ def shell(title: str, sub: str, meta: str, cur: str, body: str) -> bytes:
             f'<span class="sub">{e(sub)}</span></h1>'
             f'<div class="meta">{meta}</div>{nav(cur)}</div></header>')
     foot = ("""<footer>
-<b>AI Token King · Token Intelligence</b>　兌心科技股份有限公司<br>
+<b>AI Token King · Token Intelligence</b>　由 AI Token King 編輯部維護<br>
 事實來源＝本 repo 的 <code>data/</code>，本服務<b>不寫入任何資料</b>、無資料庫、無登入、
 <b>runtime 不呼叫任何付費 API</b>——每有人開網頁就打閘道，等於把「看報表」變成「花錢」。<br>
 本頁為<b>研究性整理，非投資建議、非採購建議、不構成任何對外承諾</b>。
 </footer></div>""")
     return page(title, head + '<div class="wrap">' + body + foot)
+
+
+def render_sources() -> bytes:
+    d = load_sources()
+    if d is None or d.get("_error"):
+        return shell("資訊源與提報", "AI Token King · Token Intelligence", "—", "/sources",
+                     f'<div class="banner">{e((d or {}).get("_error", "查無資訊源清單"))}</div>')
+
+    REPO_URL = "https://github.com/firekou/Aitokenking_token_intelligence"
+    STAT = {"ok": ("可取得", "none"), "partial": ("部分可取得", "pend"),
+            "blocked": ("取不到", "stop"), "unknown": ("尚未建立路徑", "stop")}
+    rows = []
+    for x in d.get("sources", []):
+        lbl, cls = STAT.get(x.get("status"), (x.get("status"), "none"))
+        rows.append(
+            f'<tr><td><b>{e(x.get("label"))}</b></td>'
+            f'<td><a href="{e(x.get("url"))}" target="_blank" rel="noopener">'
+            f'{e(str(x.get("url"))[:58])}…</a></td>'
+            f'<td>{e(x.get("type"))}</td>'
+            f'<td><span class="pill {cls}">{e(lbl)}</span></td>'
+            f'<td>{e(x.get("note") or "—")}</td></tr>')
+
+    pol = "".join(f"<li>{e(x)}</li>" for x in d.get("fetch_policy", []))
+    gaps = "".join(f'<div class="gap"><span class="id">⬜</span>{e(x)}</div>'
+                   for x in d.get("known_gaps", []))
+    how = d.get("how_to_contribute", {})
+
+    body = (f'<div class="banner"><b>{e(d.get("why_public"))}</b></div>'
+            f'<h2>提報：兩種，都走 GitHub Issue</h2>'
+            f'<div class="cards2">'
+            f'<div class="card"><h3>我們漏了誰</h3><p>{e(how.get("missing_source"))}</p>'
+            f'<p><a href="{REPO_URL}/issues/new?template=suggest-source.yml" '
+            f'target="_blank" rel="noopener">→ 提報資訊源</a></p></div>'
+            f'<div class="card"><h3>哪一筆寫錯了</h3><p>{e(how.get("wrong_entry"))}</p>'
+            f'<p><a href="{REPO_URL}/issues/new?template=report-error.yml" '
+            f'target="_blank" rel="noopener">→ 提報錯誤</a></p></div></div>'
+            f'<div class="gap"><span class="id">★ 提報之後會發生什麼</span>'
+            f'{e(how.get("review"))}</div>'
+            f'<h2>資訊源清單<span class="n">{len(d.get("sources", []))} 個</span></h2>'
+            f'<div class="scroll"><table><thead><tr><th>廠商</th><th>官方來源</th>'
+            f'<th>類型</th><th>取得狀態</th><th>備註</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>'
+            f'<h2>抓取原則</h2><ul>{pol}</ul>'
+            f'<h2>已知缺口<span class="n">不隱藏</span></h2>{gaps}')
+    return shell("資訊源與提報", "AI Token King · Token Intelligence",
+                 f'清單更新於 {e(d.get("updated_at"))}　·　歡迎提報遺漏與錯誤', "/sources", body)
 
 
 def render_events() -> bytes:
@@ -639,7 +770,7 @@ def render_home(period: str, d: dict, periods: list[str]) -> bytes:
     w = d.get("window", {})
     rev = f'　·　修訂 {e(d.get("revised_at"))}' if d.get("revised_at") else ""
     head = f"""<header class="top"><div class="wrap">
-<h1>AI 新功能表 · Feature Radar<span class="sub">兌心科技 · 虛擬策略研究室</span></h1>
+<h1>AI 新功能表 · Feature Radar<span class="sub">AI Token King · Token Intelligence</span></h1>
 <div class="meta">觀測期 {e(d.get('period_label'))}（{e(w.get('from'))} ～ {e(w.get('to'))}）
 　·　彙整 {e(d.get('compiled_at'))}{rev}　·　{e(d.get('compiled_by'))}
 　·　<code>{e(d.get('version', 'v1.0'))} {e(d.get('status', '—'))}</code>
@@ -648,20 +779,23 @@ def render_home(period: str, d: dict, periods: list[str]) -> bytes:
 
     banner = f"""<div class="banner">
 <b>⚠️ 證據強度聲明（不可關閉）</b><br>{e(d.get('evidence_note'))}<br>
-本頁的<b>「觀察」</b>是廠商宣布了什麼，<b>「意義」</b>是兌心科技的詮釋——兩者在資料結構上分開儲存，不得互相代替。</div>"""
+本頁的<b>「觀察」</b>是廠商宣布了什麼，證據強度是<b>憑什麼這樣說</b>——兩者在資料結構上分開儲存，不得互相代替。<br>
+★ <b>本對外版沒有判讀層</b>：每一筆只有「發生了什麼」，沒有「這代表什麼」。
+這是<b>缺，不是零</b>——對外判讀尚未撰寫，寫好之前不拿一句話填滿版面。</div>"""
 
     body = ("".join([
         head, '<div class="wrap">', banner,
         sec_matrix(d, vendors, axes, regions, feats),
         sec_cross(d),
         sec_platform(d),
+        sec_filter(d),
         sec_detail(d, vendors, axes, regions, feats),
         sec_corrections(d),
         sec_review(d),
         sec_kol(d, vendors),
         sec_gaps(d),
         """<footer>
-<b>AI 新功能表 · Feature Radar</b>　兌心科技股份有限公司 · 虛擬策略研究室<br>
+<b>AI 新功能表 · Feature Radar</b>　由 AI Token King 編輯部維護<br>
 事實來源＝<code>data/radar/&lt;期別&gt;.json</code>，本服務不寫入任何資料、無資料庫、無登入。
 要修正內容請改該 JSON 並推 commit——<b>GitHub 仍是唯一事實來源</b>。<br>
 本頁為<b>研究性整理，非投資建議、非採購建議、不構成任何對外承諾</b>。
@@ -683,8 +817,77 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
+        # 對外資料集：任何人都可以接。CC BY 4.0，引用請標來源與 measured_at。
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, OPTIONS")
         self.end_headers()
         self.wfile.write(payload)
+
+    def _api_v1(self, path: str, raw: str):
+        """對外查詢 API。★ 只讀、只算，不寫入任何東西。"""
+        from urllib.parse import parse_qs, urlparse
+        q = parse_qs(urlparse(raw).query)
+        one = lambda k, d=None: (q.get(k) or [d])[0]
+
+        def send(obj, code=200):
+            return self._send(code, "application/json; charset=utf-8",
+                              json.dumps(obj, ensure_ascii=False, indent=2).encode())
+
+        periods = list_periods()
+        tail = path[len("/api/v1/"):]
+
+        if tail == "periods":
+            return send({"periods": periods, "latest": periods[0] if periods else None})
+
+        if tail == "sources":
+            src = load_sources()
+            return send(src if src else {"error": "not found"}, 200 if src else 404)
+
+        if not periods:
+            return send({"error": "no data"}, 404)
+
+        period = one("period") or periods[0]
+        d = load_period(period)
+        if d is None:
+            return send({"error": f"unknown period: {period}"}, 404)
+
+        if tail == "vendors":
+            return send({"period": period, "vendors": d.get("vendors", []),
+                         "regions": d.get("regions", [])})
+        if tail == "axes":
+            return send({"period": period, "axes": d.get("axes", [])})
+
+        if tail == "features":
+            feats = d.get("features", [])
+            vendor, axis = one("vendor"), one("axis")
+            ev, since, text = one("evidence"), one("since"), (one("q") or "").strip().lower()
+            if vendor:
+                feats = [f for f in feats if f.get("vendor") == vendor]
+            if axis:
+                feats = [f for f in feats if f.get("axis") == axis]
+            if ev:
+                feats = [f for f in feats if f.get("evidence") == ev.upper()]
+            if since:
+                feats = [f for f in feats if str(f.get("date") or "") >= since]
+            if text:
+                feats = [f for f in feats
+                         if text in json.dumps(f, ensure_ascii=False).lower()]
+            try:
+                limit = max(1, min(int(one("limit", "200")), 500))
+            except ValueError:
+                limit = 200
+            return send({
+                "period": period,
+                "query": {k: one(k) for k in ("vendor", "axis", "evidence", "since", "q")
+                          if one(k)},
+                "count": len(feats),
+                "returned": min(len(feats), limit),
+                "features": feats[:limit],
+                "note": "observed ＝ 廠商宣布了什麼；evidence ＝ 憑什麼這樣說。"
+                        "本資料集不含判讀層。",
+            })
+
+        return send({"error": f"unknown endpoint: {path}"}, 404)
 
     def do_GET(self):
         path = self.path.split("?", 1)[0].rstrip("/") or "/"
@@ -702,11 +905,50 @@ class Handler(BaseHTTPRequestHandler):
                  "runtime_calls_paid_api": False},
                 ensure_ascii=False, indent=2).encode())
 
+        if path == "/api/v1" or path == "/api/v1/index.json":
+            return self._send(200, "application/json; charset=utf-8", json.dumps({
+                "name": "AI Token King · Token Intelligence API",
+                "version": "v1",
+                "license": "CC BY 4.0（資料）· MIT（程式）",
+                "source_of_truth": "https://github.com/firekou/Aitokenking_token_intelligence",
+                "public_dataset": not INTERNAL,
+                "endpoints": {
+                    "/api/v1/periods": "有哪些期別",
+                    "/api/v1/vendors": "涵蓋哪些廠商",
+                    "/api/v1/axes": "功能軸定義",
+                    "/api/v1/features": "查詢功能條目。參數 period／vendor／axis／evidence／q／since／limit",
+                    "/api/v1/sources": "本表的資訊源清單（歡迎提報遺漏）",
+                },
+                "notes": [
+                    "每一筆的 observed 是廠商宣布了什麼，evidence 是憑什麼這樣說。",
+                    "★ 本對外資料集不含判讀層——沒有『這代表什麼』。那是缺，不是零。",
+                    "E6（廠商自宣基準）不得作為選型唯一依據。",
+                ],
+            }, ensure_ascii=False, indent=2).encode())
+
+        if path.startswith("/api/v1/"):
+            return self._api_v1(path, self.path)
+
+        if path == "/sources":
+            return self._send(200, "text/html; charset=utf-8", render_sources())
+
+        # ★ 內部頁面（成本、BR-3 預算煞車、型號變動待審佇列）預設不對外。
+        #   它們不是「機密」，是**對外沒有意義而且會被誤讀**的內部治理欄位。
+        if path in ("/events", "/benchmarks") and not INTERNAL:
+            return self._send(404, "text/html; charset=utf-8", page(
+                "404", '<div class="wrap"><div class="banner">'
+                '這一頁是內部治理視圖（成本帳本與預算煞車），不在對外版。<br>'
+                '<a href="/">← 回功能表</a></div></div>'))
+
         if path == "/events":
             return self._send(200, "text/html; charset=utf-8", render_events())
 
         if path == "/benchmarks":
             return self._send(200, "text/html; charset=utf-8", render_benchmarks())
+
+        if path in ("/api/events", "/api/benchmarks") and not INTERNAL:
+            return self._send(404, "application/json; charset=utf-8",
+                              b'{"error":"internal view; not part of the public dataset"}')
 
         if path == "/api/events":
             return self._send(200, "application/json; charset=utf-8", json.dumps(

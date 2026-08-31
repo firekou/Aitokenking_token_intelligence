@@ -1,4 +1,4 @@
-name: token-intelligence checks
+name: public checks
 
 on:
   push:
@@ -13,22 +13,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      # ★ 先跑回歸測試確認尺沒壞，再用那把尺去量資料。
-      #   一把壞掉的尺，量什麼都會過。
-      - name: 回歸測試
-        run: python3 tests/test_tools.py
-
-      - name: Feature Radar 資料檢核
-        run: python3 tools/validate.py
-
-      - name: 完整度計分
-        run: python3 tools/completeness.py
-
-      - name: Benchmark 帳本結構檢核
-        run: python3 tools/benchmark_ledger.py --check
-
-      # ★ 刻意不把 --budget 放進 CI 的必過項：
-      #   BR-3 目前是 CANNOT_EVALUATE（無具名匯率），退出碼非 0 是正確行為。
-      #   把它設成必過，只會逼出一個隨手填的匯率——那正是這道煞車要防的事。
-      - name: BR-3 煞車現況（僅回報，不阻斷）
-        run: python3 tools/benchmark_ledger.py --budget || true
+      # ★ 這個 repo 是公開的。CI 的第一件事不是「功能對不對」，
+      #   是「有沒有東西不該在這裡」——內部詞彙、判讀層、內部資料目錄。
+      - name: 對外資料集與服務檢核
+        run: python3 tests/test_public.py
