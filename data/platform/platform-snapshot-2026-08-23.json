@@ -1,0 +1,836 @@
+{
+  "measured_at": "2026-08-23",
+  "evidence": "E1",
+  "base": "https://api.aitokenking.com.tw/api/v1",
+  "note": "本快照為單一帳戶、單一時點的實測結果。「查不到」不等於「廠商未發布」，也不等於「平台落後」——可能是未開放轉售、別名、或帳戶白名單差異。",
+  "endpoints": {
+    "text": {
+      "count": 48,
+      "models": [
+        {
+          "id": "qwen3.7-max",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 1000000,
+          "price": "2.5/7.5"
+        },
+        {
+          "id": "claude-sonnet-5",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "2.0/10.0"
+        },
+        {
+          "id": "glm-5-turbo",
+          "owned_by": "Zai",
+          "provider": "TencentCloud",
+          "context_length": 200000,
+          "price": "1.2/4.0"
+        },
+        {
+          "id": "gemini-3-flash-preview",
+          "owned_by": "Gemini",
+          "provider": "Google",
+          "context_length": 1048576,
+          "price": "0.5/3.0"
+        },
+        {
+          "id": "dola-seed-2.0-pro",
+          "owned_by": "Bytedance",
+          "provider": "BytePlus",
+          "context_length": 262144,
+          "price": "1.0/6.0"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "owned_by": "Gemini",
+          "provider": "Google",
+          "context_length": 1048576,
+          "price": "4.0/18.0"
+        },
+        {
+          "id": "qwen3.5-plus-white",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 1000000,
+          "price": "0.4/2.4"
+        },
+        {
+          "id": "claude-sonnet-4.6",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "3.0/15.0"
+        },
+        {
+          "id": "gpt-5.5",
+          "owned_by": "Openai",
+          "provider": "MicrosoftAzure",
+          "context_length": 1050000,
+          "price": "5.0/30.0"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "owned_by": "Openai",
+          "provider": "MicrosoftAzure",
+          "context_length": 1050000,
+          "price": "5.0/22.5"
+        },
+        {
+          "id": "dola-seed-2.0-code",
+          "owned_by": "Bytedance",
+          "provider": "BytePlus",
+          "context_length": 262144,
+          "price": "0.5/3.0"
+        },
+        {
+          "id": "kimi-k3",
+          "owned_by": "Moonshot AI",
+          "provider": "TencentCloud",
+          "context_length": 1000000,
+          "price": "3.0/15.0"
+        },
+        {
+          "id": "qwen3.8-max",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 1000000,
+          "price": "2.0/6.0"
+        },
+        {
+          "id": "claude-opus-4.6",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "5.0/25.0"
+        },
+        {
+          "id": "glm-5v-turbo",
+          "owned_by": "Zai",
+          "provider": "TencentCloud",
+          "context_length": 200000,
+          "price": "1.2/4.0"
+        },
+        {
+          "id": "gpt-5-nano",
+          "owned_by": "Openai",
+          "provider": "MicrosoftAzure",
+          "context_length": 400000,
+          "price": "0.05/0.4"
+        },
+        {
+          "id": "dola-seed-2-0-mini-white",
+          "owned_by": "Bytedance",
+          "provider": "BytePlus",
+          "context_length": 262144,
+          "price": "0.2/0.8"
+        },
+        {
+          "id": "dola-seed-2.0-lite",
+          "owned_by": "Bytedance",
+          "provider": "BytePlus",
+          "context_length": 262144,
+          "price": "0.5/4.0"
+        },
+        {
+          "id": "glm-5",
+          "owned_by": "Zai",
+          "provider": "TencentCloud",
+          "context_length": 200000,
+          "price": "1.0/3.2"
+        },
+        {
+          "id": "minimax-m2.5",
+          "owned_by": "MiniMax",
+          "provider": "TencentCloud",
+          "context_length": 200000,
+          "price": "0.3/1.2"
+        },
+        {
+          "id": "kimi-k2.7-code",
+          "owned_by": "Moonshot AI",
+          "provider": "TencentCloud",
+          "context_length": 256000,
+          "price": "0.95/4.0"
+        },
+        {
+          "id": "deepseek-v3.2",
+          "owned_by": "Deepseek",
+          "provider": "TencentCloud;Alibaba Cloud",
+          "context_length": 128000,
+          "price": "0.57/1.71"
+        },
+        {
+          "id": "qwen3-max-white",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 256000,
+          "price": "2.4/12.0"
+        },
+        {
+          "id": "qwen3.7-plus",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 1000000,
+          "price": "0.4/1.6"
+        },
+        {
+          "id": "dola-seed-2-1-turbo",
+          "owned_by": "Bytedance",
+          "provider": "BytePlus",
+          "context_length": 262144,
+          "price": "0.5/2.5"
+        },
+        {
+          "id": "claude-opus-5",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "5.0/25.0"
+        },
+        {
+          "id": "claude-opus-4.8",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "5.0/25.0"
+        },
+        {
+          "id": "kimi-k2.7-code-highspeed",
+          "owned_by": "Moonshot AI",
+          "provider": "TencentCloud",
+          "context_length": 256000,
+          "price": "1.9/8.0"
+        },
+        {
+          "id": "minimax-m3",
+          "owned_by": "MiniMax",
+          "provider": "TencentCloud",
+          "context_length": 1000000,
+          "price": "0.6/2.4"
+        },
+        {
+          "id": "glm-5.1",
+          "owned_by": "Zai",
+          "provider": "TencentCloud",
+          "context_length": 200000,
+          "price": "1.4/4.4"
+        },
+        {
+          "id": "qwen3-max",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 256000,
+          "price": "1.2/6.0"
+        },
+        {
+          "id": "qwen3-vl-plus",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 256000,
+          "price": "0.6/4.8"
+        },
+        {
+          "id": "minimax-m2.7",
+          "owned_by": "MiniMax",
+          "provider": "TencentCloud",
+          "context_length": 200000,
+          "price": "0.3/1.2"
+        },
+        {
+          "id": "claude-fable-5",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "10.0/50.0"
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "owned_by": "Deepseek",
+          "provider": "TencentCloud",
+          "context_length": 1000000,
+          "price": "1.74/3.48"
+        },
+        {
+          "id": "claude-opus-4.7",
+          "owned_by": "Anthropic",
+          "provider": "AWS",
+          "context_length": 1000000,
+          "price": "5.0/25.0"
+        },
+        {
+          "id": "qwen3-vl-flash",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 256000,
+          "price": "0.075/0.6"
+        },
+        {
+          "id": "kimi-k2.6",
+          "owned_by": "Moonshot AI",
+          "provider": "TencentCloud",
+          "context_length": 256000,
+          "price": "0.858/3.566"
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "owned_by": "Deepseek",
+          "provider": "TencentCloud",
+          "context_length": 1000000,
+          "price": "0.14/0.28"
+        },
+        {
+          "id": "gpt-5.6-sol",
+          "owned_by": "Openai",
+          "provider": "MicrosoftAzure",
+          "context_length": 1050000,
+          "price": "10.0/45.0"
+        },
+        {
+          "id": "gpt-5.4",
+          "owned_by": "Openai",
+          "provider": "MicrosoftAzure",
+          "context_length": 1050000,
+          "price": "5.0/22.5"
+        },
+        {
+          "id": "dola-seed-2-0-mini",
+          "owned_by": "Bytedance",
+          "provider": "BytePlus",
+          "context_length": 262144,
+          "price": "0.2/0.8"
+        },
+        {
+          "id": "glm-5.2",
+          "owned_by": "Zai",
+          "provider": "TencentCloud",
+          "context_length": 1000000,
+          "price": "1.4/4.4"
+        },
+        {
+          "id": "qwen3.5-plus",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 1000000,
+          "price": "0.5/3.0"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "owned_by": "Openai",
+          "provider": "MicrosoftAzure",
+          "context_length": 1050000,
+          "price": "2.0/9.0"
+        },
+        {
+          "id": "kimi-k2.5",
+          "owned_by": "Moonshot AI",
+          "provider": "TencentCloud",
+          "context_length": 256000,
+          "price": "0.6/3.0"
+        },
+        {
+          "id": "qwen3.6-plus",
+          "owned_by": "Qwen",
+          "provider": "Alibaba Cloud",
+          "context_length": 1000000,
+          "price": "0.5/3.0"
+        },
+        {
+          "id": "glm-5.3",
+          "owned_by": "Zai",
+          "provider": "TencentCloud",
+          "context_length": 1048576,
+          "price": "1.4/4.4"
+        }
+      ]
+    },
+    "image": {
+      "count": 24,
+      "models": [
+        {
+          "id": "imagen 4 ultra",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "imagen 4 standard",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "gpt-image-2",
+          "owned_by": null,
+          "provider": "MicrosoftAzure",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "nano banana pro",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-image-3.0-pro",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-image-o1-white",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-v3-omni-image",
+          "owned_by": null,
+          "provider": "Kling",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.7-image-pro",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-Image-3.0",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-image-max",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedream-4.5",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedream-5.0-white",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedream-4.5-white",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "nano banana 2",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedream-5.0",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-image-o1",
+          "owned_by": null,
+          "provider": "Kling",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-image-max-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-image-plus",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.7-image",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-3.0-omni-image-white",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-image-3.0",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-image-2.0-pro",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "qwen-image-2.0-s-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "imagen 4 fast",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        }
+      ]
+    },
+    "video": {
+      "count": 37,
+      "models": [
+        {
+          "id": "veo 3.1 lite",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "veo 3.1",
+          "owned_by": null,
+          "provider": "Google",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.0-i2v",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.0-t2v",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.0-r2v",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.0-t2v-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.6-t2v",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "PixVerse-V6.0",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-v3-omni-video-white",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.0-VS-white",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "PixVerse-C1",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.1-H2-white",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.0-fast",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.6-t2v-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.0-white",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.6-i2v-flash",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-1-5-pro",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.0-r2v-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.0",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.7-i2v-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.5-i2v-preview",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-2.6-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "Hailuo-H3",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-3.0-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-1.6-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-o1-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-2.5-turbo-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.5-white",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-2.0-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.6-r2v-flash",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "kling-2.1-video",
+          "owned_by": null,
+          "provider": "TencentCloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-1-5-pro-white",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.7-i2v-s-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "wan2.7-i2v",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.5",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "seedance-2.0-fast-white",
+          "owned_by": null,
+          "provider": "BytePlus",
+          "context_length": null,
+          "price": "—"
+        },
+        {
+          "id": "HappyHorse-1.0-i2v-white",
+          "owned_by": null,
+          "provider": "Alibaba Cloud",
+          "context_length": null,
+          "price": "—"
+        }
+      ]
+    }
+  },
+  "outside_scope_count": 47,
+  "outside_scope_ids": [
+    "HappyHorse-1.0-i2v",
+    "HappyHorse-1.0-i2v-white",
+    "HappyHorse-1.0-r2v",
+    "HappyHorse-1.0-r2v-white",
+    "HappyHorse-1.0-t2v",
+    "HappyHorse-1.0-t2v-white",
+    "HappyHorse-1.1-H2-white",
+    "PixVerse-C1",
+    "PixVerse-V6.0",
+    "deepseek-v3.2",
+    "deepseek-v4-flash",
+    "deepseek-v4-pro",
+    "dola-seed-2-0-mini",
+    "dola-seed-2-0-mini-white",
+    "dola-seed-2-1-turbo",
+    "dola-seed-2.0-code",
+    "dola-seed-2.0-lite",
+    "dola-seed-2.0-pro",
+    "glm-5",
+    "glm-5-turbo",
+    "glm-5.1",
+    "glm-5.2",
+    "glm-5.3",
+    "glm-5v-turbo",
+    "kling-1.6-video",
+    "kling-2.0-video",
+    "kling-2.1-video",
+    "kling-2.5-turbo-video",
+    "kling-2.6-video",
+    "kling-3.0-omni-image-white",
+    "kling-3.0-video",
+    "kling-image-3.0",
+    "kling-v3-omni-image",
+    "kling-v3-omni-video-white",
+    "seedance-1-5-pro",
+    "seedance-1-5-pro-white",
+    "seedance-2.0",
+    "seedance-2.0-VS-white",
+    "seedance-2.0-fast",
+    "seedance-2.0-fast-white",
+    "seedance-2.0-white",
+    "seedance-2.5",
+    "seedance-2.5-white",
+    "seedream-4.5",
+    "seedream-4.5-white",
+    "seedream-5.0",
+    "seedream-5.0-white"
+  ]
+}
